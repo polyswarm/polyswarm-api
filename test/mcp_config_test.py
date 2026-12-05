@@ -1,4 +1,7 @@
-"""Pure-unit tests for the hosted-MCP connection settings (no HTTP, no ``mcp`` import)."""
+"""Pure-unit tests for the hosted-MCP connection settings and the lazy client hook.
+
+No HTTP and no ``mcp`` import, so every CI job runs them with or without the extra.
+"""
 import subprocess
 import sys
 import warnings
@@ -165,3 +168,28 @@ def test_import_without_mcp_library():
     )
     result = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+def test_client_without_mcp_library_raises_not_installed():
+    """Touching a client class with ``mcp`` blocked raises the typed ImportError."""
+    code = (
+        "import sys; sys.modules['mcp'] = None\n"
+        "from polyswarm_api import exceptions\n"
+        "try:\n"
+        "    from polyswarm_api.mcp import AsyncPolyswarmMCPClient\n"
+        "except exceptions.MCPNotInstalledException as exc:\n"
+        "    assert isinstance(exc, ImportError)\n"
+        "    assert isinstance(exc, exceptions.PolyswarmException)\n"
+        "    assert 'polyswarm-api[mcp]' in str(exc)\n"
+        "else:\n"
+        "    raise SystemExit('no exception')\n"
+    )
+    result = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+
+
+def test_unknown_attribute_is_an_attribute_error():
+    import polyswarm_api.mcp as pkg
+
+    with pytest.raises(AttributeError):
+        pkg.NoSuchThing

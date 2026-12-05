@@ -28,7 +28,9 @@ How the test suite is organised. Three layers: pure unit tests (no HTTP at all �
 - `test/known_good_test.py` — pure-unit tests for the known-good resource fields.
 - `test/metadata_raw_search_test.py` — pure-unit request-shape and parse tests for `metadata_raw_search`: that the query body is sent verbatim and `community` rides the query string (invariant 7 — the builder is pure data, so the routing reads straight off the `PolyswarmRequest`'s `request_parameters`, with no httpx), plus the `partial` reason codes the server returns. The lifecycle is live, in `client_scan_test.py` / `async_client_test.py`.
 - `test/jmespath_test.py` — unit tests for `BaseJsonResource.jmespath`.
-- `test/mcp_config_test.py` — pure-unit tests for the hosted-MCP connection settings: URL precedence, the bearer header, credential masking, `api.mcp_config()` on both clients, and that `polyswarm_api` imports with the `mcp` library blocked. No HTTP, so nothing for a cassette to pin.
+- `test/mcp_config_test.py` — pure-unit tests for the hosted-MCP connection settings: URL precedence, the bearer header, credential masking, `api.mcp_config()` on both clients, and that `polyswarm_api` imports with the `mcp` library blocked (and that touching a client class then raises `MCPNotInstalledException`). Runs with or without the extra. No HTTP, so nothing for a cassette to pin.
+- `test/mcp_client_test.py` — the async MCP client against in-process fake servers (the fake-MCP-server tier below). Skipped when the `mcp` extra is not installed.
+- `test/_mcp_fake_server.py` — the fake servers it uses: an authenticated tool server, a paginating server, a server that never answers; each on a uvicorn thread bound to an ephemeral `127.0.0.1` port, behind a recorder of each request's headers, path and query. Not collected (leading `_`).
 - `test/vcr/*.vcr` — recorded cassettes.
 - `test/malicious` — fixture file for upload tests (`test/eicar.yara` was retired when the rules tests moved to per-test `uid_yara` bodies).
 - `test/hunt_tracking_builder_test.py` — pure-unit request-shape and parse tests for the hunt-page tracking builders/resources.
@@ -41,13 +43,14 @@ How the test suite is organised. Three layers: pure unit tests (no HTTP at all �
 
 ## Three test layers
 
-The SDK is tested at three levels:
+The SDK is tested at three levels, plus a fourth tier for the one external system the stack cannot run:
 
 | Layer | Tool | What it covers | When to use |
 |---|---|---|---|
 | **Pure unit** | none | Resource-builder shape (`Foo.bar(api, ...)` returns a `PolyswarmRequest` with method/url/params as expected). `parse_response` behaviour (`parse_response(fake_response, request)` populates fields or raises). `jmespath`, helpers. | Anything that can be tested without HTTP. Fast, deterministic, no fixtures. |
 | **Mocked I/O** | `respx` | End-to-end call against a mocked httpx transport. The full pipeline runs (api → session → execute → parse_response → resource constructor), but no real network — the response is fabricated by the test. | **Only** when the live e2e stack can't reasonably produce the scenario: transport-level failures, retry exhaustion, pagination-cursor pathologies, external systems that aren't part of the stack. |
 | **Cassette replay** | `vcrpy` | Records real HTTP exchanges against the live e2e; replays them on subsequent runs. | **The default for endpoint behaviour.** Real-server correctness, server-shape regression detection. |
+| **Fake MCP server** | uvicorn on localhost | The MCP client's wire shape and error mapping against a real socket and the `mcp` library's real transport. | The hosted MCP endpoint is an external system the e2e stack does not run (invariant 1's carve-out). No live calls in CI; no `respx` (the transport is the library's, so a recorded body would only restate our guess of the protocol); no VCR (a cassette cannot represent a stateful session usefully). |
 
 The pure-unit tier exists because the 4.0 redesign made it possible: resource builders and `parse_response` are pure functions of their inputs. Use it aggressively — a unit test for "did this builder produce the right URL?" runs in microseconds and doesn't break when the test framework changes.
 
