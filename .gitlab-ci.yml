@@ -36,7 +36,7 @@ test-run310:
   before_script:
     - pip install --upgrade pip
   script:
-    - pip install .[tests]
+    - pip install .[tests,mcp]
     - pytest -s -v
 
 test-run311:
@@ -47,7 +47,7 @@ test-run311:
   before_script:
     - pip install --upgrade pip
   script:
-    - pip install .[tests]
+    - pip install .[tests,mcp]
     - pytest -s -v
 
 test-run312:
@@ -58,8 +58,32 @@ test-run312:
   before_script:
     - pip install --upgrade pip
   script:
+    - pip install .[tests,mcp]
+    - pytest -s -v
+
+# Base install only: the whole suite must pass with the mcp modules skipped.
+test-no-extras:
+  tags:
+    - stage-kube-newer
+  image: python:3.12
+  stage: test
+  before_script:
+    - pip install --upgrade pip
+  script:
     - pip install .[tests]
     - pytest -s -v
+
+# Guards the declared floor of the mcp extra.
+test-mcp-floor:
+  tags:
+    - stage-kube-newer
+  image: python:3.10
+  stage: test
+  before_script:
+    - pip install --upgrade pip
+  script:
+    - pip install .[tests] "mcp==1.24.0"
+    - pytest -s -v test/mcp_client_test.py
 
 test-unasync-mirror:
   tags:
