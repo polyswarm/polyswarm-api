@@ -18,9 +18,11 @@ Public surface::
 import time
 import io
 import logging
+import warnings
 
 from polyswarm_api import exceptions, refang, resources, settings
 from polyswarm_api.core import PolyswarmRequest, _as_result_bound
+from polyswarm_api.mcp.config import build_mcp_config, resolve_mcp_uri
 
 from .session import PolyswarmSession
 
@@ -121,6 +123,37 @@ class PolyswarmAPI:
         if isinstance(values, str):
             return self._refang(values)
         return [self._refang(v) for v in values]
+
+    def mcp_config(
+        self, *, token=None, uri=None, headers=None, timeout=None, sse_read_timeout=None
+    ):
+        """Connection settings for the hosted MCP endpoint, from this client's key.
+
+        No I/O. ``token`` replaces the key as the credential. The URL is resolved
+        as ``uri`` > ``$POLYSWARM_MCP_URI`` > ``settings.DEFAULT_MCP_URI``, never
+        from this client's REST ``uri``. See ``specs/06-mcp-client.md``.
+        """
+        resolved = resolve_mcp_uri(uri)
+        if (
+            self.uri != settings.DEFAULT_GLOBAL_API
+            and resolved == settings.DEFAULT_MCP_URI
+        ):
+            warnings.warn(
+                f"api uri is {self.uri!r} but the MCP URL is the default; the MCP "
+                "endpoint may not accept keys from this deployment. Set uri= or "
+                f"{settings.MCP_URI_ENV}.",
+                exceptions.APIWarning,
+                stacklevel=2,
+            )
+        return build_mcp_config(
+            getattr(self.session, "_key", None),
+            token=token,
+            uri=resolved,
+            headers=headers,
+            timeout=self.timeout if timeout is None else timeout,
+            sse_read_timeout=sse_read_timeout,
+            verify=self.verify,
+        )
 
     def close(self):
         """Close the underlying HTTP client."""

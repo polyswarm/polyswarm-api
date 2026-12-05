@@ -20,6 +20,7 @@ What the `polyswarm-api` Python SDK is, what it ships, where it sits in the plat
 | `polyswarm_api.resources` | Per-domain resource classes (`ArtifactInstance`, `LocalArtifact`, `HistoricalHunt`, `LiveYaraRuleset`, `YaraRuleset`, `MetadataFieldProperties`, `LLMPromptConfig`, …). Wrappers over the server's JSON responses. Builder classmethods (`create` / `get` / `update` / `delete` / `list` / etc.) return `PolyswarmRequest` descriptors. |
 | `polyswarm_api.core.PolyswarmRequest` | Pure description of an HTTP call (method, URL, params, body, parser). Constructed by resource builders; handed to a session for execution. No I/O on the descriptor itself. |
 | `polyswarm_api.exceptions` | Exception hierarchy (`PolyswarmException` → `RequestException`, `NotFoundException` → `KnownGoodWithheldException`, `FailedInstanceException`, `NoResultsException`, `UsageLimitsExceededException`, `InvalidValueException`, `TimeoutException`). |
+| `polyswarm_api.mcp` | Connection settings for the hosted MCP endpoint (`MCPConfig`, `build_mcp_config`, `resolve_mcp_uri`), also reachable as `api.mcp_config()`. Pure: never imports the `mcp` library. See [`06-mcp-client.md`](./06-mcp-client.md). |
 
 ## Where it sits
 
@@ -49,12 +50,14 @@ The SDK is the only Python surface a consumer needs in order to talk to the plat
 - Response shape parsing (JSON → resource objects, error codes → exceptions).
 - Pagination (`has_more` / `offset` / `limit` consumption, transparent next-page fetch).
 - The unified sync+async pattern via async-canonical source + unasync codegen.
+- The connection settings (URL and bearer header) for the hosted MCP endpoint.
 
 The SDK does **not** own:
 
 - The REST API contract — that lives in the artifact-index repo.
 - CLI ergonomics — that lives in the polyswarm-cli repo. The CLI imports this SDK.
 - Server-side data model, business logic, authentication storage.
+- MCP tool definitions. The endpoint says what it offers at runtime; the SDK hardcodes none.
 
 ## Repository layout
 
@@ -85,6 +88,9 @@ polyswarm-api/
 │   ├── settings.py                 # HAND-WRITTEN. Default URI, timeouts, etc.
 │   ├── refang.py                   # HAND-WRITTEN. Pure IoC refanging helpers
 │   │                               #   (refang_text / is_network_ioc / refang_ioc).
+│   ├── mcp/                        # HAND-WRITTEN, outside aio/ (never unasync'd).
+│   │   ├── __init__.py             #   MCPConfig / build_mcp_config / resolve_mcp_uri
+│   │   └── config.py               #   pure connection settings (no `mcp` import)
 │   ├── session.py                  # GENERATED from aio/session.py.
 │   │                               #   PolyswarmSession (httpx.Client wrapper).
 │   │                               #   .execute(request), .upload_file, .close

@@ -35,3 +35,9 @@ MAX_OPEN_FDS = 256
 DOWNLOAD_CHUNK_SIZE = 1024*1024*4
 
 MAX_SINCE_TIME_STREAM = 2 * 60 * 24
+
+# MCP settings (see specs/06-mcp-client.md)
+# Expected to change; override with POLYSWARM_MCP_URI or uri=.
+DEFAULT_MCP_URI = 'https://shifty.prod-blue.polyswarm.network/v3/mcp/'
+MCP_URI_ENV = 'POLYSWARM_MCP_URI'
+DEFAULT_MCP_SSE_READ_TIMEOUT = 60 * 5
