@@ -30,10 +30,12 @@ dependencies = [
 # so the ``[async]`` extra is a no-op. Downstream consumers can keep
 # pinning ``polyswarm-api[async]`` without change.
 async = []
+# The hosted-MCP client; 2.x changes the HTTP library and transport (see specs/06).
+mcp = ["mcp>=1.24,<2"]
 tests = [
     "bump-my-version~=1.2",
     "pytest~=7.4",
-    "jsonschema~=3.0.2",
+    "jsonschema>=3.0.2",
     "python-dateutil~=2.9.0",
     'vcrpy~=7.0',
     "pytest-asyncio>=0.23",
