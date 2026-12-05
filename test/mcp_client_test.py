@@ -10,7 +10,9 @@ pytest.importorskip('mcp')
 import mcp  # noqa: E402
 
 from polyswarm_api import exceptions, settings  # noqa: E402
-from polyswarm_api.mcp import AsyncPolyswarmMCPClient, build_mcp_config  # noqa: E402
+from polyswarm_api.aio import PolySwarmAsyncAPI  # noqa: E402
+from polyswarm_api.api import PolyswarmAPI  # noqa: E402
+from polyswarm_api.mcp import AsyncPolyswarmMCPClient, PolyswarmMCPClient, build_mcp_config  # noqa: E402
 
 from test import _mcp_fake_server as fake  # noqa: E402
 
@@ -226,3 +228,138 @@ class TestConstruction:
     def test_repr_masks_the_credential(self):
         key = 'ab' * 16
         assert key not in repr(AsyncPolyswarmMCPClient(key))
+
+
+class TestSyncClient:
+    def test_bearer_header_discovery_and_call(self, url, requests_seen):
+        with PolyswarmMCPClient(KEY, uri=url) as client:
+            tools = client.list_tools()
+            echoed = client.call_tool('echo', {'text': 'hi'})
+            assert client.server_info.name == 'fake'
+        assert {'echo', 'structured'} <= {t.name for t in tools}
+        assert _text(echoed) == ['hi']
+        assert requests_seen
+        for req in requests_seen:
+            assert req['headers']['authorization'] == f'Bearer {KEY}'
+            assert KEY not in req['path'] + req['query']
+
+    def test_results_are_the_mcp_library_types(self, url):
+        with PolyswarmMCPClient(KEY, uri=url) as client:
+            assert isinstance(client.call_tool('structured', {'n': 2}), mcp.types.CallToolResult)
+            assert all(isinstance(t, mcp.types.Tool) for t in client.list_tools())
+
+    def test_pagination_is_fully_walked(self, paged_server):
+        with PolyswarmMCPClient(KEY, uri=paged_server) as client:
+            assert [t.name for t in client.list_tools()] == fake.PAGE_TOOL_NAMES
+
+    def test_tool_error_is_returned_not_raised(self, url):
+        with PolyswarmMCPClient(KEY, uri=url) as client:
+            assert client.call_tool('boom').isError
+
+    def test_read_timeout_raises_mcp_exception(self, url):
+        with PolyswarmMCPClient(KEY, uri=url) as client:
+            with pytest.raises(exceptions.MCPException):
+                client.call_tool('slow', {'seconds': 3}, read_timeout=0.3)
+
+    def test_wrong_key_is_an_authentication_error(self, url):
+        with pytest.raises(exceptions.MCPAuthenticationException) as caught:
+            with PolyswarmMCPClient('f' * 32, uri=url):
+                pass
+        assert 'f' * 32 not in str(caught.value)
+
+    def test_unanswered_initialize_times_out(self, hanging_server):
+        with pytest.raises(exceptions.MCPException):
+            with PolyswarmMCPClient(KEY, uri=hanging_server, timeout=1):
+                pass
+
+    def test_methods_outside_context_raise(self, url):
+        client = PolyswarmMCPClient(KEY, uri=url)
+        with pytest.raises(exceptions.MCPException):
+            client.list_tools()
+        with pytest.raises(exceptions.MCPException):
+            client.server_info
+        with client:
+            assert client.list_tools()
+        with pytest.raises(exceptions.MCPException):
+            client.call_tool('echo', {'text': 'x'})
+
+    def test_close_is_idempotent_and_client_is_reusable(self, url):
+        client = PolyswarmMCPClient(KEY, uri=url)
+        client.close()
+        for _ in range(2):
+            with client:
+                assert client.list_tools()
+            client.close()
+            client.close()
+
+    def test_explicit_close_after_enter(self, url):
+        client = PolyswarmMCPClient(KEY, uri=url).__enter__()
+        assert client.list_tools()
+        client.close()
+        with pytest.raises(exceptions.MCPException):
+            client.list_tools()
+
+    def test_reentering_an_open_client_raises(self, url):
+        with PolyswarmMCPClient(KEY, uri=url) as client:
+            with pytest.raises(exceptions.MCPException):
+                client.__enter__()
+
+    def test_caller_exception_propagates_unchanged(self, url):
+        with pytest.raises(ZeroDivisionError):
+            with PolyswarmMCPClient(KEY, uri=url):
+                1 / 0
+
+    def test_used_from_several_threads(self, url):
+        from concurrent.futures import ThreadPoolExecutor
+
+        with PolyswarmMCPClient(KEY, uri=url) as client:
+            with ThreadPoolExecutor(4) as pool:
+                results = list(pool.map(lambda i: client.call_tool('echo', {'text': str(i)}), range(8)))
+        assert sorted(_text(r)[0] for r in results) == [str(i) for i in range(8)]
+
+    async def test_works_inside_a_running_event_loop(self, url):
+        with PolyswarmMCPClient(KEY, uri=url) as client:
+            assert _text(client.call_tool('echo', {'text': 'loop'})) == ['loop']
+
+    def test_construction_rules_match_the_async_client(self):
+        with pytest.raises(exceptions.InvalidValueException):
+            PolyswarmMCPClient()
+        with pytest.raises(exceptions.InvalidValueException):
+            PolyswarmMCPClient(config=build_mcp_config(KEY), uri='http://x')
+        key = 'ab' * 16
+        assert key not in repr(PolyswarmMCPClient(key))
+
+
+class TestApiFactory:
+    def test_sync_api_builds_a_working_sync_client(self, url, requests_seen):
+        api = PolyswarmAPI(KEY)
+        client = api.mcp_client(uri=url)
+        assert isinstance(client, PolyswarmMCPClient)
+        with client:
+            assert client.list_tools()
+        assert requests_seen[0]['headers']['authorization'] == f'Bearer {KEY}'
+
+    async def test_async_api_builds_a_working_async_client(self, url, requests_seen):
+        api = PolySwarmAsyncAPI(KEY)
+        client = api.mcp_client(uri=url, headers={'X-Gateway': 'g1'})
+        assert isinstance(client, AsyncPolyswarmMCPClient)
+        async with client:
+            assert await client.list_tools()
+        assert requests_seen[0]['headers']['x-gateway'] == 'g1'
+
+    def test_token_overrides_the_api_key(self, url, requests_seen):
+        api = PolyswarmAPI('f' * 32)
+        with api.mcp_client(uri=url, token=KEY) as client:
+            assert client.list_tools()
+        assert requests_seen[0]['headers']['authorization'] == f'Bearer {KEY}'
+
+    def test_httpx_kwargs_reach_the_http_client(self, url):
+        seen = []
+
+        async def hook(request):
+            seen.append(request.url.path)
+
+        api = PolyswarmAPI(KEY)
+        with api.mcp_client(uri=url, event_hooks={'request': [hook]}) as client:
+            client.list_tools()
+        assert seen
