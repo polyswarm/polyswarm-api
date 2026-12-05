@@ -21,7 +21,7 @@ This file points at the right places to read for context, lays out the gitflow /
 | [`specs/03-endpoints.md`](./specs/03-endpoints.md) | Endpoint catalogue: `_single` vs `_paginate`, special methods (polling, uploads via session, the `engines` cached method) |
 | [`specs/04-testing.md`](./specs/04-testing.md) | Three test tiers (pure unit / respx-mocked / VCR), `ClientTestCase` parametrisation, record-on-delete workflow |
 | [`specs/05-downstream-contract.md`](./specs/05-downstream-contract.md) | What the published surface looks like to consumers (the CLI, downstream services), backward-compat invariants |
-| [`specs/06-mcp-client.md`](./specs/06-mcp-client.md) | Connecting to the hosted MCP endpoint: URL resolution, bearer credential, `mcp_config()` |
+| [`specs/06-mcp-client.md`](./specs/06-mcp-client.md) | Connecting to the hosted MCP endpoint: URL resolution, bearer credential, `mcp_config()`, `mcp_client()` |
 | [`specs/99-open-questions.md`](./specs/99-open-questions.md) | Known follow-ups and unresolved questions |
 
 Specs respect a strict convention: each one is independently readable, opens with **Scope** and **Invariants**, and lists the files / symbols it talks about. Update the spec in the same PR as the code change; if a PR drifts from the spec, the spec is wrong until proven otherwise.
@@ -78,6 +78,8 @@ Three layers, two transports.
 - **Layer 3 — client.** Hand-written canonical async at [`aio/api.py`](./src/polyswarm_api/aio/api.py); generated sync mirror at [`api.py`](./src/polyswarm_api/api.py). `PolySwarmAsyncAPI` / `PolyswarmAPI` own a session, expose ~80 endpoint methods, drive pagination.
 
 Codegen: [`scripts/regenerate_sync.py`](./scripts/regenerate_sync.py) runs unasync to mirror the canonical async sources to sync. Generated files carry a `# DO NOT EDIT` header; CI rejects stale mirrors.
+
+The MCP package (`src/polyswarm_api/mcp/`) is hand-written on both sides: no unasync, the blocking client drives the async one. See [`specs/06-mcp-client.md`](./specs/06-mcp-client.md).
 
 Customization: subclass `AsyncPolyswarmSession` (or `PolyswarmSession`), override the method you want to change, inject via `PolySwarmAsyncAPI(session=MySession(...))`. No module-level monkey-patch sites.
 

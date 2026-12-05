@@ -155,6 +155,31 @@ class PolyswarmAPI:
             verify=self.verify,
         )
 
+    def mcp_client(
+        self,
+        *,
+        token=None,
+        uri=None,
+        headers=None,
+        timeout=None,
+        sse_read_timeout=None,
+        **httpx_kwargs,
+    ):
+        """An MCP client for the hosted endpoint, built from ``mcp_config``. Needs the ``mcp`` extra.
+
+        Use it as a context manager; ``httpx_kwargs`` go to its HTTP client.
+        """
+        from polyswarm_api.mcp import PolyswarmMCPClient
+
+        config = self.mcp_config(
+            token=token,
+            uri=uri,
+            headers=headers,
+            timeout=timeout,
+            sse_read_timeout=sse_read_timeout,
+        )
+        return PolyswarmMCPClient(config=config, **httpx_kwargs)
+
     def close(self):
         """Close the underlying HTTP client."""
         self.session.close()
