@@ -28,6 +28,7 @@ How the test suite is organised. Three layers: pure unit tests (no HTTP at all �
 - `test/known_good_test.py` — pure-unit tests for the known-good resource fields.
 - `test/metadata_raw_search_test.py` — pure-unit request-shape and parse tests for `metadata_raw_search`: that the query body is sent verbatim and `community` rides the query string (invariant 7 — the builder is pure data, so the routing reads straight off the `PolyswarmRequest`'s `request_parameters`, with no httpx), plus the `partial` reason codes the server returns. The lifecycle is live, in `client_scan_test.py` / `async_client_test.py`.
 - `test/jmespath_test.py` — unit tests for `BaseJsonResource.jmespath`.
+- `test/mcp_config_test.py` — pure-unit tests for the hosted-MCP connection settings: URL precedence, the bearer header, credential masking, `api.mcp_config()` on both clients, and that `polyswarm_api` imports with the `mcp` library blocked. No HTTP, so nothing for a cassette to pin.
 - `test/vcr/*.vcr` — recorded cassettes.
 - `test/malicious` — fixture file for upload tests (`test/eicar.yara` was retired when the rules tests moved to per-test `uid_yara` bodies).
 - `test/hunt_tracking_builder_test.py` — pure-unit request-shape and parse tests for the hunt-page tracking builders/resources.
