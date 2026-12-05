@@ -60,6 +60,7 @@ class PolyswarmSession:
     ):
         logger.debug("Creating %s (httpx-backed)", type(self).__name__)
         self.verify = verify
+        self._key = key
         # Copy: we inject Authorization / User-Agent below and must not mutate a
         # headers dict the caller passed in (it may be shared / reused).
         hdrs = dict(httpx_kwargs.pop("headers", None) or {})
