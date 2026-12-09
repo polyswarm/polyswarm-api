@@ -30,6 +30,17 @@ The full catalogue of methods on the public client surface and which transport h
 | `rescan(hash_, hash_type=None, scan_config=None)` | `ArtifactInstance.rescan` | |
 | `rescan_id(scan, scan_config=None)` | `ArtifactInstance.rescan_id` | |
 
+### Deletion
+
+Deletes a file's bytes from the caller's team's private community (4.10.0). The key needs the account's deletion feature and a team owner or admin role; public and development communities are refused. The server does the work asynchronously, so the create call answers **202** with the deletion, and the caller polls it.
+
+| Method | Resource builder | Notes |
+|---|---|---|
+| `instance_deletion_create(instance_id)` | `ArtifactDeletion.create` | `DELETE /instance?id=<instance id>` → 202 + `ArtifactDeletion`. The deletion covers every instance of that file's sha256 in the community. Repeating the call returns the deletion in progress, and re-arms a `FAILED` one. `parse_response` parses any 2xx except 204, so the 202 needs no special handling. |
+| `instance_deletion_get(deletion_id)` | `ArtifactDeletion.get` | `GET /instance/deletion?id=<deletion id>`. Poll until `state` is `COMPLETED` or `FAILED`. A deletion requested while the file is being scanned stays `RUNNING` until the scan settles: the server removes the bytes only then. |
+
+Both send the id in the query string and nothing else: no body, and no `community`. The request names the instance and the instance belongs to one community, so the client's configured community (often the public default) is not part of the call. Each refusal keeps the exception its status already maps to, with a machine-readable code in `exc.request.errors` — see [`05-downstream-contract.md`](./05-downstream-contract.md) §"`polyswarm_api.exceptions`".
+
 ### Metadata
 
 | Method | Resource builder |
