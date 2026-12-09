@@ -32,6 +32,11 @@ from contextlib import contextmanager
 with open(os.path.join(os.path.dirname(__file__), 'malicious'), 'rb') as _fh:
     EICAR_STRING = _fh.read()
 
+# A team owner's key into its team's private community, on the plan that carries the
+# deletion feature: see specs/04-testing.md § The private-community team key
+PRIVATE_TEAM_API_KEY = '22222222222222222222222222222222'
+PRIVATE_TEAM_COMMUNITY = 'delta'
+
 
 def malicious_artifact(uid):
     """Return ``(content, sha256)`` for a unique-but-still-malicious artifact.
