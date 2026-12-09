@@ -1,0 +1,1576 @@
+interactions:
+- request:
+    body: '{"artifact_name":"artifact","artifact_type":"FILE","community":"delta"}'
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      content-length:
+      - '71'
+      content-type:
+      - application/json
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: POST
+    uri: http://ai:9696/v3/instance
+  response:
+    body:
+      string: '{"result":{"artifact_id":"88566650970419707","assertions":[],"bounty_state":0,"community":"delta","country":"","created":"2026-12-09T01:50:23.559322+00:00","detections":null,"expiration_window":null,"expire_at":null,"extended_type":null,"failed":false,"filename":"artifact","first_seen":"2026-12-09T01:50:23.559322+00:00","id":"88566650970419707","known_good":null,"last_scanned":null,"last_seen":null,"md5":null,"metadata":[],"mimetype":null,"permalink":"https://polyswarm.network/scan/results/file/None/88566650970419707","polyscore":null,"result":null,"sha1":null,"sha256":null,"size":null,"state":"CREATED","type":"FILE","upload_url":"http://minio:9000/artifact-index/instances/93/20/3d/93203dc0-ccdd-4e7c-886a-a79a08754cb8?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20261209%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T015023Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=0eed63552205544ef32e151386fbd6b7df42a2e989bae203e2202bfe617246a3","votes":[],"window_closed":false},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '1044'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:23 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*
+
+      test_instance_deletion_lifecycle'
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '101'
+      host:
+      - minio:9000
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: PUT
+    uri: http://minio:9000/artifact-index/instances/93/20/3d/93203dc0-ccdd-4e7c-886a-a79a08754cb8?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20261209%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T015023Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=0eed63552205544ef32e151386fbd6b7df42a2e989bae203e2202bfe617246a3
+  response:
+    body:
+      string: ''
+    headers:
+      Accept-Ranges:
+      - bytes
+      Content-Length:
+      - '0'
+      Date:
+      - Wed, 09 Dec 2026 01:50:23 GMT
+      ETag:
+      - '"a92a68b69c96763924d52560466633bf"'
+      Server:
+      - MinIO
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Vary:
+      - Origin
+      - Accept-Encoding
+      X-Amz-Id-2:
+      - dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8
+      X-Amz-Request-Id:
+      - 18EF72D23A9EEB48
+      X-Content-Type-Options:
+      - nosniff
+      X-Ratelimit-Limit:
+      - '11354'
+      X-Ratelimit-Remaining:
+      - '11354'
+      X-Xss-Protection:
+      - 1; mode=block
+      x-amz-expiration:
+      - expiry-date="Fri, 11 Dec 2026 00:00:00 GMT", rule-id="expiration-artifact-index_0-instances"
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"community":"delta"}'
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      content-length:
+      - '21'
+      content-type:
+      - application/json
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: PUT
+    uri: http://ai:9696/v3/instance?id=88566650970419707
+  response:
+    body:
+      string: '{"result":{"artifact_id":"88566650970419707","assertions":[],"bounty_state":0,"community":"delta","country":"","created":"2026-12-09T01:50:23.559322+00:00","detections":null,"expiration_window":null,"expire_at":null,"extended_type":null,"failed":false,"filename":"artifact","first_seen":"2026-12-09T01:50:23.559322+00:00","id":"88566650970419707","known_good":null,"last_scanned":null,"last_seen":null,"md5":null,"metadata":[],"mimetype":null,"permalink":"https://polyswarm.network/scan/results/file/None/88566650970419707","polyscore":null,"result":null,"sha1":null,"sha256":null,"size":null,"state":"CREATED","type":"FILE","upload_url":"http://minio:9000/artifact-index/instances/93/20/3d/93203dc0-ccdd-4e7c-886a-a79a08754cb8?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20261209%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T015023Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=0eed63552205544ef32e151386fbd6b7df42a2e989bae203e2202bfe617246a3","votes":[],"window_closed":false},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '1044'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:23 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: DELETE
+    uri: http://ai:9696/v3/instance?id=88566650970419707
+  response:
+    body:
+      string: '{"errors":{"code":"NOT_PROCESSED"},"result":"The artifact has not been
+        processed yet; retry once it has.","status":"error"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '124'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:23 GMT
+      Server:
+      - gunicorn
+    status:
+      code: 422
+      message: UNPROCESSABLE ENTITY
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: DELETE
+    uri: http://ai:9696/v3/instance?id=88566650970419707
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":0,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"QUEUED","updated":"2026-12-09T01:50:24.719278+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '486'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:24 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 202
+      message: ACCEPTED
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:24.738792+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:24 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:24.738792+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:25 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:24.738792+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:26 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:24.738792+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:27 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:24.738792+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:28 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:29.757575+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:29 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:29.757575+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:30 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:29.757575+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:31 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:29.757575+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:32 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:29.757575+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:33 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:34.767700+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:34 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:34.767700+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:36 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:34.767700+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:37 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:34.767700+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:38 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:34.767700+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:39 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:39.777833+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:40 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:39.777833+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:41 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:39.777833+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:42 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:39.777833+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:43 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:39.777833+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:44 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:44.788232+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:45 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:44.788232+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:46 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:44.788232+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:47 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:44.788232+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:48 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:44.788232+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:49 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:49.799365+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:50 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:49.799365+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:51 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:49.799365+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:52 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:49.799365+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:53 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":0,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:49.799365+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:54 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":null,"created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":2,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"RUNNING","updated":"2026-12-09T01:50:55.182254+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '487'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:55 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      authorization:
+      - '22222222222222222222222222222222'
+      connection:
+      - keep-alive
+      host:
+      - ai:9696
+      user-agent:
+      - polyswarm_api/4.10.0 (x86_64-Linux-CPython-3.12.13)
+    method: GET
+    uri: http://ai:9696/v3/instance/deletion?id=9779989285017133
+  response:
+    body:
+      string: '{"result":{"artifact_type":"FILE","community":"delta","completed":"2026-12-09T01:50:55.507707+00:00","created":"2026-12-09T01:50:24.719278+00:00","error":null,"id":"9779989285017133","instance_id":"88566650970419707","result":{"archives_requeued":0,"bundles_withdrawn":0,"instances_deleted":1,"objects_already_absent":0,"objects_purged":2,"objects_retained":[]},"sha256":"a600c6fef1ecfd6d6e8d496cdc22e0b75112fbdd9d224a7a7428fd6ca6440695","state":"COMPLETED","updated":"2026-12-09T01:50:55.507707+00:00"},"status":"OK"}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - Authorization
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '519'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 09 Dec 2026 01:50:56 GMT
+      Server:
+      - gunicorn
+      X-Billing-ID:
+      - '555'
+    status:
+      code: 200
+      message: OK
+version: 1

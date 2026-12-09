@@ -979,6 +979,42 @@ class KnownGood(core.BaseJsonResource):
         self.created = core.parse_isoformat(content.get('created'))
 
 
+class ArtifactDeletion(core.BaseJsonResource):
+    """The deletion of a file's bytes from the caller's private community.
+
+    The server runs it asynchronously: poll ``get`` until ``state`` is
+    ``COMPLETED`` or ``FAILED``; a ``FAILED`` deletion names its cause in ``error``.
+    """
+    RESOURCE_ENDPOINT = '/instance/deletion'
+
+    def __init__(self, content, api=None):
+        super().__init__(content, api=api)
+        self.id = content['id']
+        self.instance_id = content.get('instance_id')
+        self.sha256 = content.get('sha256')
+        self.artifact_type = content.get('artifact_type')
+        self.community = content.get('community')
+        self.state = content['state']
+        self.created = core.parse_isoformat(content.get('created'))
+        self.updated = core.parse_isoformat(content.get('updated'))
+        self.completed = core.parse_isoformat(content.get('completed'))
+        self.error = content.get('error')
+        result = content.get('result')
+        self.result = ArtifactDeletionResult(result, api=api) if result is not None else None
+
+    @classmethod
+    def create(cls, api, instance_id):
+        """A deletion is created by deleting the instance: ``DELETE /instance?id=``."""
+        params, _ = cls._delete_params(id=instance_id)
+        return core.PolyswarmRequest(
+            api=api,
+            method='DELETE',
+            url=f'{api.uri}{ArtifactInstance.RESOURCE_ENDPOINT}',
+            params=params,
+            result_parser=cls,
+        )
+
+
 #####################################################################
 # Nested Resources
 #####################################################################
@@ -1012,6 +1048,18 @@ class Vote(core.BaseJsonResource):
 
     def __str__(self):
         return "Vote-%s: %s" % (self.arbiter, self.vote)
+
+
+class ArtifactDeletionResult(core.BaseJsonResource):
+    """What a deletion has done so far; ``objects_retained`` lists ``{reason, count}``."""
+    def __init__(self, content, api=None):
+        super().__init__(content, api=api)
+        self.instances_deleted = content.get('instances_deleted')
+        self.objects_purged = content.get('objects_purged')
+        self.objects_already_absent = content.get('objects_already_absent')
+        self.objects_retained = content.get('objects_retained') or []
+        self.archives_requeued = content.get('archives_requeued')
+        self.bundles_withdrawn = content.get('bundles_withdrawn')
 
 
 #####################################################################

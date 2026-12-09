@@ -156,6 +156,7 @@ Tag, MalwareFamily, TagLink
 AssertionsJob, VotesJob
 SandboxTask, SandboxProvider
 ArtifactArchive
+ArtifactDeletion, ArtifactDeletionResult
 BundleTask
 ToolMetadata, Events
 Sample
@@ -185,6 +186,8 @@ class TimeoutException(PolyswarmException): ...
 `FAVORITE_LIMIT` (a refused ruleset star: the team's favorite budget is spent) has **no typed exception** — deliberately, since no pre-existing consumer needs re-routing the way `NotFoundException` did. It surfaces as the generic 400 `RequestException`, and the machine-readable path is the raw envelope: `exc.request.errors == {'code': 'FAVORITE_LIMIT', 'favorites_used': N, 'favorites_limit': M}`. The counters are the same pair a successful toggle returns, so a caller can render the "budget full" state from either outcome. Pinned by the dual-transport respx suite `test/ruleset_favorite_respx_test.py`.
 
 `AMBIGUOUS_HASH` (a refused `iocs_by_hash` sha1/md5 that names several artifacts) follows the same rule — no typed exception: `exc.request.errors == {'code': 'AMBIGUOUS_HASH', 'hash_type': …, 'sha256s': [≤10], 'truncated': bool}`, and the caller retries with one of the sha256s. Pinned by `test/ioc_by_hash_respx_test.py`.
+
+The deletion refusals (`instance_deletion_create` / `instance_deletion_get`, 4.10.0) follow the same rule: no typed exception, so every status keeps the class it already maps to. 400 (a malformed id), 401 and 403 surface as `RequestException`, which a caller tells apart by `exc.request.status_code`. A 401 carries `exc.request.errors['code']`: `FEATURE_REQUIRED` (the account lacks the deletion feature) or `COMMUNITY_NOT_ACCESSIBLE` (the key cannot see the instance's or the deletion's community); a 401 with no code is the key itself being refused, as on any endpoint. A 403 carries `TEAM_ROLE_REQUIRED` (the key holds no team owner or admin role), `PUBLIC_COMMUNITY` or `DEVELOPMENT_COMMUNITY`. 404 is a plain `NotFoundException` and 429 a `UsageLimitsExceededException`. 422 is a `FailedInstanceException` whose code is `URL_NOT_SUPPORTED` (URL artifacts cannot be deleted) or `NOT_PROCESSED` (the file is not hashed yet, so a retry can succeed). Pinned by `test/artifact_deletion_test.py`.
 
 **What "known-good" means on the server, as of artifact-index's two-predicate model** (its `specs/05`): the refusal fires on the server's *current understanding* — a catalogue entry exists for the sha256 **and** that entry's extension passes an executable allow-list — evaluated live on every request. Two consequences worth knowing as a consumer: the same download can start working again with no action on your part (the entry is deleted, or the policy narrows), and `ArtifactInstance.state` can report the new value **`NOT_STORED`** — a submission the server declined as known-good at the time whose hash is no longer currently known-good, so nothing was ever stored for it and a fresh submit of the same file works. `state` is a plain string here; the SDK does not enumerate it, so a new member needs no SDK release.
 
