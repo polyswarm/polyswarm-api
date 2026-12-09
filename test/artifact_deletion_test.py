@@ -176,6 +176,8 @@ class TestArtifactDeletionRefusals:
 
     @pytest.mark.parametrize('status_code, code, raised', [
         (401, None, exceptions.RequestException),
+        (401, 'FEATURE_REQUIRED', exceptions.RequestException),
+        (401, 'COMMUNITY_NOT_ACCESSIBLE', exceptions.RequestException),
         (403, 'PUBLIC_COMMUNITY', exceptions.RequestException),
         (404, None, exceptions.NotFoundException),
         (422, 'NOT_PROCESSED', exceptions.FailedInstanceException),
