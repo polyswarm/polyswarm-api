@@ -128,6 +128,31 @@ class NotImportedException(TypeException):
 
 
 #########################################
+# MCP exceptions
+#########################################
+
+
+class MCPException(PolyswarmException):
+    """Protocol or transport failure talking to the hosted MCP endpoint.
+
+    ``error`` is the JSON-RPC error payload when the server sent one, else ``None``.
+    A tool that ran and failed is not this: it comes back as ``isError`` on its result.
+    """
+
+    def __init__(self, *args, error=None):
+        super().__init__(*args)
+        self.error = error
+
+
+class MCPAuthenticationException(MCPException):
+    """The MCP endpoint answered 401/403 to the credential."""
+
+
+class MCPNotInstalledException(NotImportedException, ImportError):
+    """The optional ``mcp`` library is missing: ``pip install "polyswarm-api[mcp]"``."""
+
+
+#########################################
 # Warnings
 #########################################
 

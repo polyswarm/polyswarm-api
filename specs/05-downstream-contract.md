@@ -12,7 +12,7 @@ This spec describes the **4.0 surface**. The 3.x → 4.0 migration is covered in
 2. **Method signatures on `PolyswarmAPI` and `PolySwarmAsyncAPI` are part of the contract.** Same for the resource classes returned (`ArtifactInstance`, `HistoricalHunt`, `Webhook`, …) and their attribute names.
 3. **Exception class names and the inheritance hierarchy are part of the contract.** Callers catch on specific subclasses (`except NotFoundException:`).
 4. **The session classes `PolyswarmSession` / `AsyncPolyswarmSession` are the customization point.** Subclass them, override the methods you want to change, and pass via `PolyswarmAPI(session=...)` / `PolySwarmAsyncAPI(session=...)`. There are no module-level monkey-patch sites.
-5. **The `[async]` extras group is preserved.** Downstream consumers pin `polyswarm-api[async]`. The extra is an empty list (since `httpx` is a core dependency) but the name must remain so old pin specs parse.
+5. **The `[async]` extras group is preserved.** Downstream consumers pin `polyswarm-api[async]`. The extra is an empty list (since `httpx` is a core dependency) but the name must remain so old pin specs parse. The `[mcp]` extra (`mcp>=1.24,<2`) is the only way the SDK depends on the `mcp` library; the base install never does.
 6. **Version bumps go on the `develop → master` step, not feature PRs.** A PyPI release fires automatically when `pyproject.toml` `version` changes on `master`. The one exception is AGENTS.md's standing exception: when a sibling resolves this repo from source by branch name and must raise its `polyswarm_api>=` floor to the version introducing a surface, the feature PR carries the bump, because a floor cannot name a version this repo has not declared. That bump must emit a clean `X.Y.0`: PEP 440 orders a `.devN` suffix below the release, so a suffixed version fails the sibling's floor and sends its CI to PyPI for a version that does not exist yet.
 
 ## Files
@@ -69,9 +69,18 @@ class MCPConfig:                     # frozen dataclass: url, headers, timeout, 
 def build_mcp_config(key=None, *, token=None, uri=None, headers=None, timeout=None,
                      sse_read_timeout=None, verify=True, user_agent=...) -> MCPConfig: ...
 def resolve_mcp_uri(uri=None) -> str: ...
+class AsyncPolyswarmMCPClient:       # needs the `mcp` extra; resolved lazily on first access
+    def __init__(self, key=None, *, token=None, uri=None, headers=None, timeout=None,
+                 sse_read_timeout=None, verify=True, config=None, **httpx_kwargs): ...
+    async def __aenter__(self) -> "AsyncPolyswarmMCPClient": ...   # opens + initialize()
+    async def __aexit__(self, *exc) -> None: ...
+    session: "mcp.ClientSession"     # property; escape hatch, valid inside `async with`
+    server_info: "mcp.types.Implementation"
+    async def list_tools(self) -> "list[mcp.types.Tool]": ...
+    async def call_tool(self, name, arguments=None, *, read_timeout=None) -> "mcp.types.CallToolResult": ...
 ```
 
-Pure configuration for the hosted MCP endpoint: importing it never imports the `mcp` library, and `api.mcp_config()` on either client returns the same `MCPConfig`. The URL is `uri=` > the `POLYSWARM_MCP_URI` environment variable > `settings.DEFAULT_MCP_URI`; it is never derived from the REST `uri`. The credential is sent only as `Authorization: Bearer …`. Full contract: [`06-mcp-client.md`](./06-mcp-client.md).
+The settings are pure: importing the package never imports the `mcp` library, and `api.mcp_config()` on either client returns the same `MCPConfig`. The client is used only as a context manager, and hands back the installed `mcp` library's types unchanged — **those types are the library's contract, not this SDK's**. The URL is `uri=` > the `POLYSWARM_MCP_URI` environment variable > `settings.DEFAULT_MCP_URI`; it is never derived from the REST `uri`. The credential is sent only as `Authorization: Bearer …`. Full contract: [`06-mcp-client.md`](./06-mcp-client.md).
 
 ### `polyswarm_api.aio`
 
@@ -193,7 +202,12 @@ class NoResultsException(RequestException): ...
 class UsageLimitsExceededException(RequestException): ...
 class InvalidValueException(PolyswarmException): ...
 class TimeoutException(PolyswarmException): ...
+class MCPException(PolyswarmException): ...                  # .error: the JSON-RPC error payload or None
+class MCPAuthenticationException(MCPException): ...          # the MCP endpoint answered 401/403
+class MCPNotInstalledException(NotImportedException, ImportError): ...   # the `mcp` extra is missing
 ```
+
+The MCP trio (see [`06-mcp-client.md`](./06-mcp-client.md)): `MCPException` wraps protocol and transport failures of the hosted-MCP client (a tool that ran and failed is *not* one: it is an `isError` result). `MCPAuthenticationException` narrows it for a 401/403. `MCPNotInstalledException` is raised when a client class is touched without the `mcp` library, and is catchable as `ImportError`.
 
 `KnownGoodWithheldException` is the 404 raised when a download is refused because the artifact is a known-good binary — the platform never stores or serves those bytes. It **subclasses `NotFoundException`** precisely so invariant 3 holds for existing consumers: code that already does `except NotFoundException:` keeps catching the refusal with no change, and only callers that want to distinguish "withheld by design" from a plain miss catch the subclass. It adds one attribute, `.sources` — the known-good feeds that flagged the hash (e.g. `['nsrl']`), `[]` when the server named none. The contract is only this: **always a list of strings**, whatever the envelope carried, so `for feed in exc.sources` needs no shape check. Which wire shapes are coerced, and which are dropped and logged, is `exceptions._normalise_sources`' business rather than a promise to consumers — the server sends a list of strings today. Note it is **not** normalised the same way as `ArtifactInstance.known_good_sources`, which is the same concept reached from the instance response: that one is sorted and de-duplicated, while `.sources` preserves the order the envelope carried and can repeat a feed. Don't assume parity between the two. The raw envelope stays reachable at `exc.request.errors` (`{'code': 'KNOWN_GOOD', 'known_good': True, 'sources': [...]}`). The artifact's metadata — the flagging feeds plus any scan data already collected — remains readable through the search / instance endpoints; only the bytes are withheld, and the instance's `KNOWN_GOOD` state/status is the signal for the typed refusal (there is no separate "withheld" field; a `NOT_STORED` instance has no bytes either, but 404s plainly — see below).
 
