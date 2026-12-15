@@ -1,6 +1,6 @@
-"""PolySwarm's hosted MCP endpoint: connection settings and an async client.
+"""PolySwarm's hosted MCP endpoint: connection settings and clients.
 
-The settings are pure and import without the ``mcp`` library. The client class is
+The settings are pure and import without the ``mcp`` library. The client classes are
 resolved on first use and needs the optional extra: ``pip install "polyswarm-api[mcp]"``.
 See ``specs/06-mcp-client.md``.
 """
@@ -19,6 +19,7 @@ __all__ = [
 # Client name -> submodule; resolved lazily because the submodules import ``mcp``.
 _LAZY = {
     "AsyncPolyswarmMCPClient": "_async",
+    "PolyswarmMCPClient": "_sync",
 }
 
 

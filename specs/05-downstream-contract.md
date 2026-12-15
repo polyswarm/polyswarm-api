@@ -26,7 +26,7 @@ This spec describes the **4.0 surface**. The 3.x → 4.0 migration is covered in
 - `src/polyswarm_api/core.py` — hand-written, transport-agnostic foundations (descriptors, parse function, resource bases, helpers).
 - `src/polyswarm_api/resources.py` — every public resource class.
 - `src/polyswarm_api/exceptions.py` — every public exception class.
-- `src/polyswarm_api/mcp/` — hand-written MCP connection settings (`config.py`); outside `aio/`, so never unasync'd. Contract: [`06-mcp-client.md`](./06-mcp-client.md).
+- `src/polyswarm_api/mcp/` — hand-written MCP connection settings (`config.py`) and clients (`_async.py`, `_sync.py`); outside `aio/`, so never unasync'd. Contract: [`06-mcp-client.md`](./06-mcp-client.md).
 - `pyproject.toml` — `dependencies`, `optional-dependencies`, `version`, `[tool.bumpversion]`.
 
 ## Public exports
@@ -53,6 +53,8 @@ class PolyswarmAPI:
                  verify=True, *, session=None, refang_iocs=False, **httpx_kwargs): ...
     def mcp_config(self, *, token=None, uri=None, headers=None, timeout=None,
                    sse_read_timeout=None): ...    # -> polyswarm_api.mcp.MCPConfig; no I/O
+    def mcp_client(self, *, token=None, uri=None, headers=None, timeout=None,
+                   sse_read_timeout=None, **httpx_kwargs): ...   # -> AsyncPolyswarmMCPClient; needs the `mcp` extra
     def close(self): ...
     def __enter__(self): ...
     def __exit__(self, *exc): ...
@@ -78,9 +80,16 @@ class AsyncPolyswarmMCPClient:       # needs the `mcp` extra; resolved lazily on
     server_info: "mcp.types.Implementation"
     async def list_tools(self) -> "list[mcp.types.Tool]": ...
     async def call_tool(self, name, arguments=None, *, read_timeout=None) -> "mcp.types.CallToolResult": ...
+class PolyswarmMCPClient:            # blocking twin: same constructor, `with` instead of `async with`
+    def __enter__(self) -> "PolyswarmMCPClient": ...
+    def __exit__(self, *exc) -> None: ...
+    def close(self) -> None: ...      # idempotent
+    server_info: "mcp.types.Implementation"     # no `session`: it belongs to a private event loop
+    def list_tools(self) -> "list[mcp.types.Tool]": ...
+    def call_tool(self, name, arguments=None, *, read_timeout=None) -> "mcp.types.CallToolResult": ...
 ```
 
-The settings are pure: importing the package never imports the `mcp` library, and `api.mcp_config()` on either client returns the same `MCPConfig`. The client is used only as a context manager, and hands back the installed `mcp` library's types unchanged — **those types are the library's contract, not this SDK's**. The URL is `uri=` > the `POLYSWARM_MCP_URI` environment variable > `settings.DEFAULT_MCP_URI`; it is never derived from the REST `uri`. The credential is sent only as `Authorization: Bearer …`. Full contract: [`06-mcp-client.md`](./06-mcp-client.md).
+The settings are pure: importing the package never imports the `mcp` library, and `api.mcp_config()` on either client returns the same `MCPConfig`. The client is used only as a context manager, and hands back the installed `mcp` library's types unchanged — **those types are the library's contract, not this SDK's**: MCP result types are the installed `mcp` library's, not an SDK contract, so they follow that library's versioning, not this one's. The URL is `uri=` > the `POLYSWARM_MCP_URI` environment variable > `settings.DEFAULT_MCP_URI`; it is never derived from the REST `uri`. The credential is sent only as `Authorization: Bearer …`. Full contract: [`06-mcp-client.md`](./06-mcp-client.md).
 
 ### `polyswarm_api.aio`
 

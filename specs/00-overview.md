@@ -20,7 +20,7 @@ What the `polyswarm-api` Python SDK is, what it ships, where it sits in the plat
 | `polyswarm_api.resources` | Per-domain resource classes (`ArtifactInstance`, `LocalArtifact`, `HistoricalHunt`, `LiveYaraRuleset`, `YaraRuleset`, `MetadataFieldProperties`, `LLMPromptConfig`, …). Wrappers over the server's JSON responses. Builder classmethods (`create` / `get` / `update` / `delete` / `list` / etc.) return `PolyswarmRequest` descriptors. |
 | `polyswarm_api.core.PolyswarmRequest` | Pure description of an HTTP call (method, URL, params, body, parser). Constructed by resource builders; handed to a session for execution. No I/O on the descriptor itself. |
 | `polyswarm_api.exceptions` | Exception hierarchy (`PolyswarmException` → `RequestException`, `NotFoundException` → `KnownGoodWithheldException`, `FailedInstanceException`, `NoResultsException`, `UsageLimitsExceededException`, `InvalidValueException`, `TimeoutException`). |
-| `polyswarm_api.mcp` | Connection settings for the hosted MCP endpoint (`MCPConfig`, `build_mcp_config`, `resolve_mcp_uri`), also reachable as `api.mcp_config()`. Pure: never imports the `mcp` library. See [`06-mcp-client.md`](./06-mcp-client.md). |
+| `polyswarm_api.mcp` | Connection settings for the hosted MCP endpoint (`MCPConfig`, `build_mcp_config`, `resolve_mcp_uri`), also reachable as `api.mcp_config()`, plus the opt-in `AsyncPolyswarmMCPClient` / `PolyswarmMCPClient` (`api.mcp_client()`). Settings are pure; only the clients import the `mcp` library, which is the optional `mcp` extra. See [`06-mcp-client.md`](./06-mcp-client.md). |
 
 ## Where it sits
 
@@ -89,8 +89,10 @@ polyswarm-api/
 │   ├── refang.py                   # HAND-WRITTEN. Pure IoC refanging helpers
 │   │                               #   (refang_text / is_network_ioc / refang_ioc).
 │   ├── mcp/                        # HAND-WRITTEN, outside aio/ (never unasync'd).
-│   │   ├── __init__.py             #   MCPConfig / build_mcp_config / resolve_mcp_uri
-│   │   └── config.py               #   pure connection settings (no `mcp` import)
+│   │   ├── __init__.py             #   MCPConfig / build_mcp_config / resolve_mcp_uri; lazy client names
+│   │   ├── config.py               #   pure connection settings (no `mcp` import)
+│   │   ├── _async.py               #   AsyncPolyswarmMCPClient (imports `mcp`)
+│   │   └── _sync.py                #   PolyswarmMCPClient (blocking, drives _async.py)
 │   ├── session.py                  # GENERATED from aio/session.py.
 │   │                               #   PolyswarmSession (httpx.Client wrapper).
 │   │                               #   .execute(request), .upload_file, .close

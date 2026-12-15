@@ -170,13 +170,14 @@ def test_import_without_mcp_library():
     assert result.returncode == 0, result.stderr
 
 
-def test_client_without_mcp_library_raises_not_installed():
+@pytest.mark.parametrize('name', ['AsyncPolyswarmMCPClient', 'PolyswarmMCPClient'])
+def test_client_without_mcp_library_raises_not_installed(name):
     """Touching a client class with ``mcp`` blocked raises the typed ImportError."""
     code = (
         "import sys; sys.modules['mcp'] = None\n"
         "from polyswarm_api import exceptions\n"
         "try:\n"
-        "    from polyswarm_api.mcp import AsyncPolyswarmMCPClient\n"
+        f"    from polyswarm_api.mcp import {name}\n"
         "except exceptions.MCPNotInstalledException as exc:\n"
         "    assert isinstance(exc, ImportError)\n"
         "    assert isinstance(exc, exceptions.PolyswarmException)\n"

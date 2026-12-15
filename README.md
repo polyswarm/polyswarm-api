@@ -24,6 +24,37 @@ From source:
 
 See the [polyswarm_api documentation](https://docs.polyswarm.io/docs/polyswarm-customer-api) for usage guidance.
 
+## MCP client (optional)
+
+An optional client for PolySwarm's hosted MCP endpoint. It needs the `mcp` extra:
+
+    pip install "polyswarm-api[mcp]"
+
+Your account must be enabled for the hosted MCP service. The client authenticates with your API key,
+discovers the available tools at runtime and passes the [`mcp`](https://pypi.org/project/mcp/) library's own result types through.
+
+```python
+from polyswarm_api.api import PolyswarmAPI
+
+api = PolyswarmAPI('<your api key>')
+with api.mcp_client() as client:
+    for tool in client.list_tools():
+        print(tool.name, '-', tool.description)
+    result = client.call_tool('<tool name>', {'<argument>': '<value>'})
+```
+
+The async API works the same way:
+
+```python
+from polyswarm_api.aio import PolySwarmAsyncAPI
+
+async with PolySwarmAsyncAPI('<your api key>').mcp_client() as client:
+    tools = await client.list_tools()
+```
+
+To wire another MCP client by hand, `api.mcp_config().as_dict()` returns the `url` and `headers`.
+The endpoint URL can be overridden with `uri=` or the `POLYSWARM_MCP_URI` environment variable.
+
 ## API Reference
 
 See the [polyswarm_api reference](https://polyswarm-api.readthedocs.io/en/latest/autoapi/index.html) for API References.

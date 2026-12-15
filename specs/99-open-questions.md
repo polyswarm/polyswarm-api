@@ -242,3 +242,14 @@ cannot be produced on the shared stack). The sha256 path stays covered live by
 `beta=False` and `beta=True`, asserting the same `ips`/`ttps` as the sha256 lookup; delete
 and re-record both cassettes against a fresh stack, update the `04-testing.md` line, and
 remove this entry. The respx refusal test stays.
+
+## MCP client follow-ups
+
+**Status:** parked; none blocks the optional client.
+
+- **`mcp` 2.x.** The extra caps at `<2` because 2.x changes the HTTP library, the transport's return shape and the timeout types. Supporting it needs its own transport adapter.
+- **Tool-schema export.** The SDK hardcodes no tool definitions. Whether to offer a helper that dumps the discovered tools for other agent frameworks is undecided.
+- **CLI / stdio bridge.** A way to expose the hosted endpoint to stdio-only MCP hosts, likely in the CLI rather than here.
+- **A `POLYSWARM_MCP_TOKEN` environment variable.** `token=` exists; an environment variable for it was left out until someone needs it.
+- **The default URL.** `settings.DEFAULT_MCP_URI` is expected to move to a dedicated MCP host; one line changes, and `POLYSWARM_MCP_URI` covers the gap.
+- **Python 3.13+ in the CI matrix.** CI covers 3.10 to 3.12; the `mcp` extra has only been exercised there.

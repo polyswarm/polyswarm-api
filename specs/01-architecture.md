@@ -24,7 +24,7 @@ How a call flows from the user's code through the SDK to the server and back. Co
 | `src/polyswarm_api/exceptions.py` | yes | Hierarchy. |
 | `src/polyswarm_api/settings.py` | yes | Default URI, timeouts, etc. |
 | `src/polyswarm_api/refang.py` | yes | Pure IoC refanging (`refang_text`, `is_network_ioc`, `refang_ioc`). No I/O, shared by both transports, not unasync'd. The clients apply it at their edge when `refang_iocs` is on. Contract: `05-downstream-contract.md` §"IoC refanging". |
-| `src/polyswarm_api/mcp/` | yes | Connection settings (`config.py`) and the async MCP client (`_async.py`). Outside `aio/`, so never unasync'd. Contract: `06-mcp-client.md`. |
+| `src/polyswarm_api/mcp/` | yes | Connection settings (`config.py`) and the async and blocking MCP clients (`_async.py`, `_sync.py`). Outside `aio/`, so never unasync'd. Contract: `06-mcp-client.md`. |
 | `src/polyswarm_api/aio/__init__.py` | yes | Re-exports. |
 | `src/polyswarm_api/aio/session.py` | yes (canonical async) | `AsyncPolyswarmSession`. |
 | `src/polyswarm_api/aio/api.py` | yes (canonical async) | `PolySwarmAsyncAPI` + endpoint methods. |
@@ -119,7 +119,7 @@ Endpoint methods are one-liners (or async generators with `async for ... yield`)
 
 No per-symbol escape hatches: every method mirrors cleanly through unasync, including `engines`. (Before 4.0 `engines` was a cached *property*; Python properties can't `await`, so when the async client landed it became a cached `async def` method — `await api.engines()` / `api.engines()` — which unasync rewrites like any other method. This is a breaking change for callers; see [`05-downstream-contract.md`](./05-downstream-contract.md). The previous design kept the property on the sync side via an exact-text post-processing patch; that patch and its drift-detection are now gone.)
 
-**Not everything is mirrored.** The unasync glob covers every `aio/**/*.py` except `__init__.py`, so anything placed under `aio/` is rewritten to sync. The MCP client (`src/polyswarm_api/mcp/`) deliberately sits outside `aio/`: the `mcp` library is async-only and the package imports nothing that needs a sync twin, so it is hand-written on both sides. It must never move under `aio/`. See [`06-mcp-client.md`](./06-mcp-client.md).
+**Not everything is mirrored.** The unasync glob covers every `aio/**/*.py` except `__init__.py`, so anything placed under `aio/` is rewritten to sync. The MCP client (`src/polyswarm_api/mcp/`) deliberately sits outside `aio/`: the `mcp` library is async-only, so the blocking client is hand-written and drives the async one on a private event loop rather than being generated. It must never move under `aio/`. See [`06-mcp-client.md`](./06-mcp-client.md).
 
 Post-processing is purely mechanical: dedupe duplicate `import time` lines (a side-effect of the `asyncio → time` rename when `import time` was already present) and add the `# DO NOT EDIT` header to each generated file.
 

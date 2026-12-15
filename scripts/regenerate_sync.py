@@ -36,6 +36,7 @@ REPLACEMENTS = {
     # Class-name swaps
     "PolySwarmAsyncAPI":     "PolyswarmAPI",
     "AsyncPolyswarmSession": "PolyswarmSession",
+    "AsyncPolyswarmMCPClient": "PolyswarmMCPClient",
     # httpx types
     "AsyncClient":           "Client",
     "AsyncHTTPTransport":    "HTTPTransport",
