@@ -25,6 +25,7 @@ BaseResource                          # holds .api, ._content, .parse_result cla
 └── BaseJsonResource                  # adds .json, RESOURCE_ENDPOINT, jmespath(), _get(),
                                       # CRUD classmethods (create/get/head/update/delete/list)
     ├── ArtifactInstance              # /instance + .submit, .lookup_uuid
+    ├── ArtifactDeletion              # /instance/deletion; .create is DELETE /instance
     ├── LocalArtifact                 # file handle wrapper (no upload method —
     │                                 #   callers use api.session.upload_file)
     ├── Engine                        # /microengines
@@ -403,6 +404,7 @@ Several resources add domain-specific classmethods on top of the standard CRUD s
 - `Sample` — `create` with `endpoint_fmt={'sha256': sha256}` for the URL-parametrised path.
 - `Webhook` — `test(api, webhook_id)` for the test-payload endpoint.
 - `KnownGood` — `RESOURCE_ENDPOINT = '/known-good'`, `RESOURCE_ID_KEYS = ['sha256']`; `create`/`get`-by-sha256/`delete`-by-sha256 (no update). `sha256` is the resource's natural unique key and is the key for both retrieve and delete, so the base `_get_params`/`_delete_params` route it into the query string with **no override**: `get` sends `sha256` + `community`; `delete` sends just `sha256` (no community/body). Internal-only on the server (gated by the `known_good` feature). API methods: `known_good_create` / `known_good_get(sha256)` / `known_good_delete(sha256)`.
+- `ArtifactDeletion` (4.10.0) — `RESOURCE_ENDPOINT = '/instance/deletion'`, and `get` is the base builder: the deletion id rides the query string. `create(api, instance_id)` is not a POST. The server creates a deletion when the instance itself is deleted, so `create` builds `DELETE` on `ArtifactInstance.RESOURCE_ENDPOINT` with the instance id routed into the query string by the base `_delete_params`, and no body. Ids are the server's strings. `created` / `updated` / `completed` parse to datetimes, and `completed` stays `None` until the deletion settles. `state` (`QUEUED` / `RUNNING` / `COMPLETED` / `FAILED`) and `error` (a failure's cause, else `None`) are plain strings the SDK does not enumerate. `result` is an `ArtifactDeletionResult`, a nested resource with no endpoint: the counters `instances_deleted`, `objects_purged`, `objects_already_absent`, `archives_requeued` and `bundles_withdrawn`, plus `objects_retained`, a list of `{reason, count}` dicts (`[]` when nothing was kept). It is `None` when the server sends no result. API methods: `instance_deletion_create(instance_id)` / `instance_deletion_get(deletion_id)`.
 
 These follow the same convention: build a `PolyswarmRequest`, return it.
 

@@ -570,6 +570,38 @@ class PolySwarmAsyncAPI:
         logger.info('Rescan id %s', int(scan))
         return await self._single(resources.ArtifactInstance.rescan_id(self, scan, scan_config=scan_config))
 
+    async def instance_deletion_create(self, instance_id):
+        """
+        Delete a file's bytes from the team's private community.
+
+        The deletion covers every instance of the file's sha256 in that community and runs
+        asynchronously: poll ``instance_deletion_get`` until ``state`` is ``COMPLETED`` or
+        ``FAILED``. While the file is being scanned it stays ``RUNNING``: the server removes the
+        bytes once the scan settles. Repeating the request returns the deletion in progress, and
+        re-arms a ``FAILED`` one.
+
+        :param instance_id: Id of an instance of the file in the team's private community.
+        :return: An ArtifactDeletion resource
+        :raises RequestException: 401 without the deletion feature or access to the community;
+            403 for a key without a team owner/admin role, or a public or development
+            community (``exc.request.errors['code']`` says which).
+        :raises NotFoundException: no such instance.
+        :raises FailedInstanceException: a URL artifact, or one not processed yet
+            (``exc.request.errors['code']``).
+        """
+        logger.info('Delete instance %s', instance_id)
+        return await self._single(resources.ArtifactDeletion.create(self, instance_id=instance_id))
+
+    async def instance_deletion_get(self, deletion_id):
+        """
+        Fetch a deletion and its progress.
+
+        :param deletion_id: Id of the deletion ``instance_deletion_create`` returned.
+        :return: An ArtifactDeletion resource
+        """
+        logger.info('Get instance deletion %s', deletion_id)
+        return await self._single(resources.ArtifactDeletion.get(self, id=deletion_id))
+
     async def live_start(self, rule_id):
         """
         Create a new live hunt_id, and replace the currently running YARA rules.
