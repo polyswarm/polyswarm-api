@@ -27,7 +27,7 @@ How the SDK connects to PolySwarm's hosted MCP endpoint. This spec covers the co
 
 `build_mcp_config(key=None, *, token=None, uri=None, headers=None, timeout=None, sse_read_timeout=None, verify=True, user_agent=<SDK default>)` returns an `MCPConfig(url, headers, timeout, sse_read_timeout, verify)`:
 
-- **Credential.** `token` wins over `key`. Both are sent as the bearer value. Giving neither raises `InvalidValueException`. The hosted endpoint authenticates the API key as a bearer token, and the account must be enabled for the service; a refusal looks like a plain 401 from the endpoint.
+- **Credential.** `token` wins over `key`. Both are sent as the bearer value. Giving neither raises `InvalidValueException`. The SDK sends the API key as `Bearer` and never exchanges it for a token itself: that exchange happens at the MCP edge. `token=` is how a caller passes an already-minted token. The account must be enabled for the service; a refusal looks like a plain 401 from the endpoint.
 - **Headers.** `Authorization` plus the SDK `User-Agent` (omitted when `user_agent` is falsy, or when the caller's `headers` already names `User-Agent`), then the caller's extra headers (for example a gateway's own). The caller's mapping is copied, never mutated.
 - **Timeouts.** `timeout` defaults to `settings.DEFAULT_HTTP_TIMEOUT` and covers connect, write and pool. `sse_read_timeout` defaults to `settings.DEFAULT_MCP_SSE_READ_TIMEOUT` and covers the long-lived read of the response stream.
 - **`MCPConfig.as_dict()`** returns `{"url", "headers"}` for wiring any other MCP client by hand. It carries the real credential, unlike `repr`, which masks it the way the API client masks its key.
@@ -36,6 +36,6 @@ How the SDK connects to PolySwarm's hosted MCP endpoint. This spec covers the co
 
 ## The URL
 
-`settings.DEFAULT_MCP_URI` is the one place the default endpoint is named; it is expected to change. Callers re-point it without a release through `POLYSWARM_MCP_URI` or `uri=`. The constant holds a full URL, not a host, so a future endpoint may differ in path. A blank environment value counts as unset. The environment is read when the URL is resolved, never at import (unlike `DEFAULT_PERMALINK_BASE`), so it can change after import.
+`settings.DEFAULT_MCP_URI` is the one place the default endpoint is named: one public MCP host, `https://mcp.polyswarm.network/v3/mcp/`, which routes to the backing service. Callers re-point it without a release through `POLYSWARM_MCP_URI` or `uri=`. The constant holds a full URL, not a host, so a future endpoint may differ in path. A blank environment value counts as unset. The environment is read when the URL is resolved, never at import (unlike `DEFAULT_PERMALINK_BASE`), so it can change after import.
 
 **Why the URL is not derived from the REST client.** The REST base and the MCP endpoint are different services. The MCP endpoint validates a key against its own configured API base, whatever `uri` the SDK client was built with, and `community` is not a connection-level concept there (individual tools may take one as an argument). A client built for a non-default REST deployment that uses the default MCP URL will most likely be refused, so `mcp_config()` emits an `APIWarning` in that case. Passing `uri=` or setting `POLYSWARM_MCP_URI` silences it.
