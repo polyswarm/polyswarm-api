@@ -30,7 +30,7 @@ from polyswarm_api import exceptions
 
 from test._e2e_helpers import (
     EICAR_STRING, malicious_artifact, artifact_file, uid_ip, uid_host, uid_yara, poll_equals_async,
-    assert_scanned, run_concurrently_async,
+    assert_scanned, run_concurrently_async, PRIVATE_TEAM_API_KEY, PRIVATE_TEAM_COMMUNITY,
 )
 
 
@@ -1046,6 +1046,43 @@ class TestAsyncScanCase:
                         await asyncio.sleep(1)
                 with open(out, 'rb') as fh:
                     assert fh.read() == content
+
+    # ── Deletion ──────────────────────────────────────────────────────────────
+
+    @vcr.use_cassette()
+    async def test_async_instance_deletion_lifecycle(self, uid):
+        # Async twin of test_instance_deletion_lifecycle. Which key may delete:
+        # see specs/04-testing.md § The private-community team key
+        async with PolySwarmAsyncAPI(PRIVATE_TEAM_API_KEY, uri=f'http://ai:9696/{self.api_version}',
+                                     community=PRIVATE_TEAM_COMMUNITY) as api:
+            instance, sha = await submit_and_scan(api, uid, wait=False)
+            # The server answers 422 NOT_PROCESSED until the submission is hashed.
+            deletion = None
+            for _ in range(60):
+                try:
+                    deletion = await api.instance_deletion_create(instance.id)
+                    break
+                except exceptions.FailedInstanceException as e:
+                    errors = e.request.errors
+                    if not isinstance(errors, dict) or errors.get('code') != 'NOT_PROCESSED':
+                        raise
+                    await asyncio.sleep(1)
+            assert deletion is not None, 'the submission was never processed'
+            assert deletion.instance_id == str(instance.id)
+            assert deletion.sha256 == sha
+            assert deletion.artifact_type == 'FILE'
+            assert deletion.community == PRIVATE_TEAM_COMMUNITY
+            assert deletion.state in ('QUEUED', 'RUNNING')
+            # The server holds the purge until the file's scan settles, so this can take minutes.
+            for _ in range(300):
+                deletion = await api.instance_deletion_get(deletion.id)
+                if deletion.state in ('COMPLETED', 'FAILED'):
+                    break
+                await asyncio.sleep(1)
+        assert deletion.state == 'COMPLETED', f'deletion ended {deletion.state}: {deletion.error}'
+        assert deletion.error is None
+        assert deletion.completed is not None
+        assert deletion.result.instances_deleted >= 1
 
 
 # ── Engine cache — no cassette, mirrors test_resolve_engine_name ──────────────

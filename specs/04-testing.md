@@ -26,6 +26,7 @@ How the test suite is organised. Three layers: pure unit tests (no HTTP at all �
 - `test/async_client_test.py` — async, VCR-backed integration tests (not yet on the parametrised harness — follow-up work).
 - `test/hunt_matched_strings_test.py` — pure-unit tests for the three-state `matched_strings` contract and its `matched_strings_dropped` sibling, across all four hunt-result classes. The endpoint behaviour they cannot see (that the detail route actually emits the keys and the list route sends `null`) is pinned live in `client_scan_test.py::test_live` / `async_client_test.py::test_async_live` — the e2e-first + pure-unit pairing invariant 1 asks for.
 - `test/known_good_test.py` — pure-unit tests for the known-good resource fields.
+- `test/artifact_deletion_test.py` — pure-unit tests for `ArtifactDeletion`: both builders' routing (the id alone in the query string, no body, no community), both clients' pass-through at the `_single` boundary, the parse of the 202 create answer and of settled deletions, and the exception plus `errors['code']` each refusal status maps to. The lifecycle is live, in `client_scan_test.py` / `async_client_test.py`, as the private-community team (see §The private-community team key).
 - `test/metadata_raw_search_test.py` — pure-unit request-shape and parse tests for `metadata_raw_search`: that the query body is sent verbatim and `community` rides the query string (invariant 7 — the builder is pure data, so the routing reads straight off the `PolyswarmRequest`'s `request_parameters`, with no httpx), plus the `partial` reason codes the server returns. The lifecycle is live, in `client_scan_test.py` / `async_client_test.py`.
 - `test/jmespath_test.py` — unit tests for `BaseJsonResource.jmespath`.
 - `test/vcr/*.vcr` — recorded cassettes.
@@ -308,6 +309,19 @@ A live-stack difference that bites tests which drive server-side **read-after-wr
 **Concrete impact — the synthetic sandbox completion must model a real sandbox's cadence.** With no cape/triage VMs in e2e, `_complete_sandbox_task` (`client_scan_test.py` / `async_client_test.py`) drives a SandboxTask to `SUCCEEDED` by replaying the sandbox worker's HTTP calls: upload a `report` artifact, then post `COLLECTING_DATA` (status=8). On the backend those two land as **independent, unordered** tasks on the same `ai_sandbox_done` queue — the report-create writes `SandboxTask.artifact_metadata_id`, and the `COLLECTING_DATA → SUCCEEDED` promotion only fires when it reads that FK as set. The promotion's safety net is dispatched with `eta = +DELAYED_IN_REPLICA_RETRY_LONG_DELAY` (30s prod / 1s e2e). A real sandbox has a natural gap between finishing its upload and signalling done; posting status=8 **back-to-back** does not, so under load both promotion attempts can evaluate the FK before it commits → `SUCCEEDED` never happens → the `SandboxTaskSearchHash` row is never written → `sandbox_task_latest` raises "No tasks found". That was the `test_async_iocs_by_hash` flake at `BOUNTY_DURATION=2`.
 
 The fix is a deliberate **~2s gap** (`time.sleep(2)` / `await asyncio.sleep(2)`) before the status=8 post in both `_complete_sandbox_task` helpers — it restores the real-world sequencing so the FK commits and the delayed promotion fires first, leaving status=8 a no-op backstop (exactly how prod's 30s margin behaves). **Don't remove it**, and apply the same modelling to any new helper that drives a server read-after-write flow. This sleep does **not** slow the replay suite: `conftest._skip_poll_sleep_on_replay` no-ops `time.sleep`/`asyncio.sleep` whenever a cassette is present, so it's real only on the live/recording run — which is the rule below ("don't `time.sleep()` in tests") read precisely: it bans gratuitous waits in test bodies, not live-pacing waits inside the poll/completion helpers.
+
+## The private-community team key
+
+Most live tests run as the e2e user's personal key (`1111…`) in the public community `gamma`. A deletion can run as neither. The server deletes only from a team's private community, only for a key holding a team owner or admin role, and only for an account whose plan carries the `allow_deletion` feature. One provisioned key meets all three, and `test/_e2e_helpers.py` defines it once for both live suites as `PRIVATE_TEAM_API_KEY` / `PRIVATE_TEAM_COMMUNITY`:
+
+- `2222…2222` is the team key of the stack's "private community team" (account 555), scoped to the team's private community. A key with that scope reaches exactly one community, the team's own: `delta`.
+- `delta` is provisioned private. `gamma` is public, and the server refuses deletions there with 403.
+- The key-management service created the team for the e2e user (account 111), which makes that user its owner, and a team key carries its user's role in the team.
+- Account 555 is on the internal plan, the plan that grants `allow_deletion`.
+
+The deletion tests submit their own EICAR variant into `delta` and delete that. They do not wait for the scan before deleting: the server answers 422 `NOT_PROCESSED` until the submission is hashed, and the tests retry on that code alone, so they need nothing from the engines enabled in `delta`. The deletion itself waits: the server holds the purge until the file's scan settles, so the tests follow it for up to five minutes.
+
+While anything switches account 555 to another plan (the server's own suite does so briefly when it records against a live stack), the account loses the feature and these tests get 401. Record their cassettes on a stack nothing else is using.
 
 ## Adding a new test
 
